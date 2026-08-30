@@ -1,0 +1,533 @@
+{
+  "disclaimer": "Synthetic demonstration data \u2014 not live Indian Railways data.",
+  "sections": [
+    {
+      "id": "00000000-0000-0000-0000-0000000003e9",
+      "section_code": "SEC_GZB_MPE_UP",
+      "name": "Ghaziabad Junction to Maripat UP Main",
+      "from_station_code": "GZB",
+      "to_station_code": "MPE",
+      "track_type": "UP_MAIN",
+      "start_km": 0.0,
+      "end_km": 12.4,
+      "length_km": 12.4,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_GZB_MPE",
+      "coordinates": [
+        [
+          77.4287,
+          28.6678
+        ],
+        [
+          77.514,
+          28.583
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ea",
+      "section_code": "SEC_GZB_MPE_DN",
+      "name": "Ghaziabad Junction to Maripat DOWN Main",
+      "from_station_code": "GZB",
+      "to_station_code": "MPE",
+      "track_type": "DOWN_MAIN",
+      "start_km": 0.0,
+      "end_km": 12.4,
+      "length_km": 12.4,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_GZB_MPE",
+      "coordinates": [
+        [
+          77.4287,
+          28.6678
+        ],
+        [
+          77.514,
+          28.583
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003eb",
+      "section_code": "SEC_MPE_DER_UP",
+      "name": "Maripat to Dadri Junction (DFCCIL Chord) UP Main",
+      "from_station_code": "MPE",
+      "to_station_code": "DER",
+      "track_type": "UP_MAIN",
+      "start_km": 12.4,
+      "end_km": 19.8,
+      "length_km": 7.4,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_MPE_DER",
+      "coordinates": [
+        [
+          77.514,
+          28.583
+        ],
+        [
+          77.562,
+          28.548
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ec",
+      "section_code": "SEC_MPE_DER_DN",
+      "name": "Maripat to Dadri Junction (DFCCIL Chord) DOWN Main",
+      "from_station_code": "MPE",
+      "to_station_code": "DER",
+      "track_type": "DOWN_MAIN",
+      "start_km": 12.4,
+      "end_km": 19.8,
+      "length_km": 7.4,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_MPE_DER",
+      "coordinates": [
+        [
+          77.514,
+          28.583
+        ],
+        [
+          77.562,
+          28.548
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ed",
+      "section_code": "SEC_DER_BRKY_UP",
+      "name": "Dadri Junction (DFCCIL Chord) to Boraki UP Main",
+      "from_station_code": "DER",
+      "to_station_code": "BRKY",
+      "track_type": "UP_MAIN",
+      "start_km": 19.8,
+      "end_km": 25.1,
+      "length_km": 5.3,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_DER_BRKY",
+      "coordinates": [
+        [
+          77.562,
+          28.548
+        ],
+        [
+          77.601,
+          28.502
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ee",
+      "section_code": "SEC_DER_BRKY_DN",
+      "name": "Dadri Junction (DFCCIL Chord) to Boraki DOWN Main",
+      "from_station_code": "DER",
+      "to_station_code": "BRKY",
+      "track_type": "DOWN_MAIN",
+      "start_km": 19.8,
+      "end_km": 25.1,
+      "length_km": 5.3,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_DER_BRKY",
+      "coordinates": [
+        [
+          77.562,
+          28.548
+        ],
+        [
+          77.601,
+          28.502
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003ef",
+      "section_code": "SEC_BRKY_AJR_UP",
+      "name": "Boraki to Ajaibpur UP Main",
+      "from_station_code": "BRKY",
+      "to_station_code": "AJR",
+      "track_type": "UP_MAIN",
+      "start_km": 25.1,
+      "end_km": 30.2,
+      "length_km": 5.1,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_BRKY_AJR",
+      "coordinates": [
+        [
+          77.601,
+          28.502
+        ],
+        [
+          77.639,
+          28.461
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f0",
+      "section_code": "SEC_BRKY_AJR_DN",
+      "name": "Boraki to Ajaibpur DOWN Main",
+      "from_station_code": "BRKY",
+      "to_station_code": "AJR",
+      "track_type": "DOWN_MAIN",
+      "start_km": 25.1,
+      "end_km": 30.2,
+      "length_km": 5.1,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_BRKY_AJR",
+      "coordinates": [
+        [
+          77.601,
+          28.502
+        ],
+        [
+          77.639,
+          28.461
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f1",
+      "section_code": "SEC_AJR_DKDE_UP",
+      "name": "Ajaibpur to Dankaur UP Main",
+      "from_station_code": "AJR",
+      "to_station_code": "DKDE",
+      "track_type": "UP_MAIN",
+      "start_km": 30.2,
+      "end_km": 39.5,
+      "length_km": 9.3,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_AJR_DKDE",
+      "coordinates": [
+        [
+          77.639,
+          28.461
+        ],
+        [
+          77.702,
+          28.369
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f2",
+      "section_code": "SEC_AJR_DKDE_DN",
+      "name": "Ajaibpur to Dankaur DOWN Main",
+      "from_station_code": "AJR",
+      "to_station_code": "DKDE",
+      "track_type": "DOWN_MAIN",
+      "start_km": 30.2,
+      "end_km": 39.5,
+      "length_km": 9.3,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_AJR_DKDE",
+      "coordinates": [
+        [
+          77.639,
+          28.461
+        ],
+        [
+          77.702,
+          28.369
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f3",
+      "section_code": "SEC_DKDE_WAIR_UP",
+      "name": "Dankaur to Wair UP Main",
+      "from_station_code": "DKDE",
+      "to_station_code": "WAIR",
+      "track_type": "UP_MAIN",
+      "start_km": 39.5,
+      "end_km": 49.0,
+      "length_km": 9.5,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_DKDE_WAIR",
+      "coordinates": [
+        [
+          77.702,
+          28.369
+        ],
+        [
+          77.755,
+          28.291
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f4",
+      "section_code": "SEC_DKDE_WAIR_DN",
+      "name": "Dankaur to Wair DOWN Main",
+      "from_station_code": "DKDE",
+      "to_station_code": "WAIR",
+      "track_type": "DOWN_MAIN",
+      "start_km": 39.5,
+      "end_km": 49.0,
+      "length_km": 9.5,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_DKDE_WAIR",
+      "coordinates": [
+        [
+          77.702,
+          28.369
+        ],
+        [
+          77.755,
+          28.291
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f5",
+      "section_code": "SEC_WAIR_CHL_UP",
+      "name": "Wair to Chola UP Main",
+      "from_station_code": "WAIR",
+      "to_station_code": "CHL",
+      "track_type": "UP_MAIN",
+      "start_km": 49.0,
+      "end_km": 56.7,
+      "length_km": 7.7,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_WAIR_CHL",
+      "coordinates": [
+        [
+          77.755,
+          28.291
+        ],
+        [
+          77.801,
+          28.232
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f6",
+      "section_code": "SEC_WAIR_CHL_DN",
+      "name": "Wair to Chola DOWN Main",
+      "from_station_code": "WAIR",
+      "to_station_code": "CHL",
+      "track_type": "DOWN_MAIN",
+      "start_km": 49.0,
+      "end_km": 56.7,
+      "length_km": 7.7,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_WAIR_CHL",
+      "coordinates": [
+        [
+          77.755,
+          28.291
+        ],
+        [
+          77.801,
+          28.232
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f7",
+      "section_code": "SEC_CHL_KRJ_UP",
+      "name": "Chola to Khurja Junction UP Main",
+      "from_station_code": "CHL",
+      "to_station_code": "KRJ",
+      "track_type": "UP_MAIN",
+      "start_km": 56.7,
+      "end_km": 70.3,
+      "length_km": 13.6,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_CHL_KRJ",
+      "coordinates": [
+        [
+          77.801,
+          28.232
+        ],
+        [
+          77.889,
+          28.188
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f8",
+      "section_code": "SEC_CHL_KRJ_DN",
+      "name": "Chola to Khurja Junction DOWN Main",
+      "from_station_code": "CHL",
+      "to_station_code": "KRJ",
+      "track_type": "DOWN_MAIN",
+      "start_km": 56.7,
+      "end_km": 70.3,
+      "length_km": 13.6,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_CHL_KRJ",
+      "coordinates": [
+        [
+          77.801,
+          28.232
+        ],
+        [
+          77.889,
+          28.188
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003f9",
+      "section_code": "SEC_KRJ_SOM_UP",
+      "name": "Khurja Junction to Somna UP Main",
+      "from_station_code": "KRJ",
+      "to_station_code": "SOM",
+      "track_type": "UP_MAIN",
+      "start_km": 70.3,
+      "end_km": 88.6,
+      "length_km": 18.3,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_KRJ_SOM",
+      "coordinates": [
+        [
+          77.889,
+          28.188
+        ],
+        [
+          77.962,
+          28.021
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fa",
+      "section_code": "SEC_KRJ_SOM_DN",
+      "name": "Khurja Junction to Somna DOWN Main",
+      "from_station_code": "KRJ",
+      "to_station_code": "SOM",
+      "track_type": "DOWN_MAIN",
+      "start_km": 70.3,
+      "end_km": 88.6,
+      "length_km": 18.3,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_KRJ_SOM",
+      "coordinates": [
+        [
+          77.889,
+          28.188
+        ],
+        [
+          77.962,
+          28.021
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fb",
+      "section_code": "SEC_SOM_KLA_UP",
+      "name": "Somna to Kulwa UP Main",
+      "from_station_code": "SOM",
+      "to_station_code": "KLA",
+      "track_type": "UP_MAIN",
+      "start_km": 88.6,
+      "end_km": 97.4,
+      "length_km": 8.8,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_SOM_KLA",
+      "coordinates": [
+        [
+          77.962,
+          28.021
+        ],
+        [
+          78.012,
+          27.954
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fc",
+      "section_code": "SEC_SOM_KLA_DN",
+      "name": "Somna to Kulwa DOWN Main",
+      "from_station_code": "SOM",
+      "to_station_code": "KLA",
+      "track_type": "DOWN_MAIN",
+      "start_km": 88.6,
+      "end_km": 97.4,
+      "length_km": 8.8,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_SOM_KLA",
+      "coordinates": [
+        [
+          77.962,
+          28.021
+        ],
+        [
+          78.012,
+          27.954
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fd",
+      "section_code": "SEC_KLA_ALJN_UP",
+      "name": "Kulwa to Aligarh Junction UP Main",
+      "from_station_code": "KLA",
+      "to_station_code": "ALJN",
+      "track_type": "UP_MAIN",
+      "start_km": 97.4,
+      "end_km": 106.0,
+      "length_km": 8.6,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_UP_KLA_ALJN",
+      "coordinates": [
+        [
+          78.012,
+          27.954
+        ],
+        [
+          78.088,
+          27.8974
+        ]
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000003fe",
+      "section_code": "SEC_KLA_ALJN_DN",
+      "name": "Kulwa to Aligarh Junction DOWN Main",
+      "from_station_code": "KLA",
+      "to_station_code": "ALJN",
+      "track_type": "DOWN_MAIN",
+      "start_km": 97.4,
+      "end_km": 106.0,
+      "length_km": 8.6,
+      "max_speed_kmph": 130,
+      "default_headway_min": 6,
+      "ohe_elementary_section": "ES_DN_KLA_ALJN",
+      "coordinates": [
+        [
+          78.012,
+          27.954
+        ],
+        [
+          78.088,
+          27.8974
+        ]
+      ]
+    }
+  ]
+}
