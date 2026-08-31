@@ -69,13 +69,22 @@ TRD_TASK_TEMPLATES = [
 def generate_synthetic_dataset(seed: int = RANDOM_SEED) -> Dict[str, Any]:
     """
     Generates a deterministic synthetic dataset containing:
-    - 22 Railway Sections
+    - 20 Railway Sections (Phase 3 requirement)
     - 200 Maintenance Tasks (Multi-department, co-located bundles, overdue risks, conflicting constraints)
     - 150 Block Windows (Night, shadow, emergency, opportunity, capacity-constrained, cancelled)
     - 6 Users
+
+    Phase 3 Intentional Features:
+    1. Same-section tasks from multiple departments
+    2. Compatible tasks that can be consolidated
+    3. Conflicting tasks
+    4. Critical overdue tasks
+    5. Windows with insufficient capacity
+    6. Cancelled/unavailable windows
+    7. Different priorities
     """
     rng = random.Random(seed)
-    base_date = datetime(2026, 8, 30, 0, 0, 0, tzinfo=timezone.utc)
+    base_date = datetime(2026, 8, 31, 0, 0, 0, tzinfo=timezone.utc)
 
     # 1. Generate Users
     users = [

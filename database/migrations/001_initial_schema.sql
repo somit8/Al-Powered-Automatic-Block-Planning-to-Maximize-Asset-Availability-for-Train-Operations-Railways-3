@@ -158,7 +158,7 @@ CREATE TABLE IF NOT EXISTS maintenance_tasks (
     -- Calculated Output
     status task_status_enum NOT NULL DEFAULT 'PENDING',
     priority_score NUMERIC(5, 2) NOT NULL DEFAULT 50.0,
-    priority_tier priority_tier_tier NOT NULL DEFAULT 'P2',
+    priority_tier priority_tier_enum NOT NULL DEFAULT 'P2',
     priority_explanation TEXT,
     
     -- Coordination & Resource Flags

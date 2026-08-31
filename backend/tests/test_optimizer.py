@@ -124,28 +124,64 @@ def test_metrics_analyzer():
 
 
 def test_api_endpoints():
-    """Verify FastAPI endpoints return valid 200 responses."""
+    """Verify FastAPI Phase 4 endpoints return valid 200 responses."""
     # Root
     res = client.get("/")
     assert res.status_code == 200
     assert res.json()["project"] == "COMPASS"
-    
-    # Corridor
-    res = client.get("/api/corridor")
+
+    # Health check (Phase 1)
+    res = client.get("/api/health")
     assert res.status_code == 200
-    data = res.json()
-    assert "stations" in data
-    assert "sections" in data
-    
-    # Optimization
-    res = client.post("/api/optimize", json={})
+    health_data = res.json()
+    assert health_data["status"] == "healthy"
+
+    # Sections (Phase 4)
+    res = client.get("/api/sections")
     assert res.status_code == 200
-    opt_data = res.json()
-    assert opt_data["status"] in ["OPTIMAL", "FEASIBLE"]
-    assert "scheduled_blocks" in opt_data
-    
-    # Metrics
-    res = client.get("/api/metrics")
+    sections_data = res.json()
+    assert "sections" in sections_data
+    assert "total" in sections_data
+
+    # Tasks with filtering (Phase 4)
+    res = client.get("/api/tasks")
     assert res.status_code == 200
-    metrics_data = res.json()
-    assert "kpi_overview" in metrics_data
+    tasks_data = res.json()
+    assert "tasks" in tasks_data
+    assert "total" in tasks_data
+
+    # Tasks with filters
+    res = client.get("/api/tasks?department=ENGINEERING&priority_tier=P1")
+    assert res.status_code == 200
+
+    # Block windows (Phase 4)
+    res = client.get("/api/windows")
+    assert res.status_code == 200
+    windows_data = res.json()
+    assert "windows" in windows_data
+    assert "total" in windows_data
+
+    # Plans (Phase 4)
+    res = client.get("/api/plans")
+    assert res.status_code == 200
+    plans_data = res.json()
+    assert "plans" in plans_data
+
+    # Messages (Phase 4)
+    res = client.get("/api/messages")
+    assert res.status_code == 200
+    messages_data = res.json()
+    assert "messages" in messages_data
+
+    # Notifications (Phase 4)
+    res = client.get("/api/notifications")
+    assert res.status_code == 200
+    notifications_data = res.json()
+    assert "notifications" in notifications_data
+
+    # Optimizer endpoint exists (Phase 4)
+    res = client.get("/api/optimizer/status")
+    assert res.status_code == 200
+    opt_status = res.json()
+    assert opt_status["status"] == "ready"
+    assert opt_status["solver"] == "Google OR-Tools CP-SAT"

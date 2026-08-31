@@ -1,11 +1,17 @@
 """
 COMPASS Demo Data Loader Script
-Loads all 22 sections, 200 maintenance tasks, and 150 block windows into the COMPASS database.
+Loads all 20 sections, 200 maintenance tasks, and 150 block windows into the COMPASS database.
+
+DISCLAIMER:
+Synthetic demonstration data — not live Indian Railways data.
+
+Usage:
+    python scripts/load_demo_data.py [--verbose]
 """
 
 import os
 import sys
-import uuid
+import argparse
 from datetime import datetime, timezone
 
 # Add backend directory to sys.path
@@ -19,16 +25,19 @@ from app.database.models import (
 from app.database.synthetic_generator import generate_synthetic_dataset, DISCLAIMER_LABEL
 
 
-def load_demo_data_into_db():
-    print("=== LOADING COMPASS DEMO DATA INTO DATABASE ===")
+def load_demo_data_into_db(verbose=False):
+    print("=" * 70)
+    print("LOADING COMPASS DEMO DATA INTO DATABASE")
+    print("=" * 70)
     print(f"Disclaimer: {DISCLAIMER_LABEL}")
-    
+    print()
+
     # Ensure tables exist
     Base.metadata.create_all(bind=engine)
-    
+
     data = generate_synthetic_dataset()
     db = SessionLocal()
-    
+
     try:
         # 1. Load Users
         for u in data["users"]:
@@ -46,7 +55,8 @@ def load_demo_data_into_db():
                 )
                 db.add(user_obj)
         db.commit()
-        print(f"[OK] Loaded {len(data['users'])} Users")
+        if verbose:
+            print(f"[OK] Loaded {len(data['users'])} Users")
 
         # 2. Load Railway Sections
         for s in data["railway_sections"]:
@@ -69,7 +79,8 @@ def load_demo_data_into_db():
                 )
                 db.add(sec_obj)
         db.commit()
-        print(f"[OK] Loaded {len(data['railway_sections'])} Railway Sections")
+        if verbose:
+            print(f"[OK] Loaded {len(data['railway_sections'])} Railway Sections")
 
         # 3. Load Block Windows
         for w in data["block_windows"]:
@@ -89,7 +100,8 @@ def load_demo_data_into_db():
                 )
                 db.add(win_obj)
         db.commit()
-        print(f"[OK] Loaded {len(data['block_windows'])} Block Windows")
+        if verbose:
+            print(f"[OK] Loaded {len(data['block_windows'])} Block Windows")
 
         # 4. Load Maintenance Tasks
         for t in data["maintenance_tasks"]:
@@ -131,13 +143,14 @@ def load_demo_data_into_db():
                 )
                 db.add(task_obj)
         db.commit()
-        print(f"[OK] Loaded {len(data['maintenance_tasks'])} Maintenance Tasks")
+        if verbose:
+            print(f"[OK] Loaded {len(data['maintenance_tasks'])} Maintenance Tasks")
 
         # 5. Load Sample Block Plan & Joint Assignment
         if db.query(BlockPlan).count() == 0:
             plan = BlockPlan(
-                id=str(uuid.UUID(int=9001)),
-                plan_code="PLAN_GZB_ALJN_2026_08_30",
+                id="9001-0000-0000-0000-000000000001",  # UUID equivalent
+                plan_code="PLAN_DEMO_2026_08_31",
                 plan_date=datetime.now(timezone.utc).date(),
                 status="OPTIMIZED",
                 total_blocks=1,
@@ -147,14 +160,14 @@ def load_demo_data_into_db():
                 punctuality_impact_pct=96.3,
                 trains_regulated_count=1,
                 total_train_delay_minutes=35,
-                created_by=str(uuid.UUID(int=4))
+                created_by="0000-0000-0000-0000-000000000004"
             )
             db.add(plan)
             db.commit()
 
             # Create Joint Coordinated Assignment
             assignment = PlanAssignment(
-                id=str(uuid.UUID(int=9101)),
+                id="9101-0000-0000-0000-000000000001",
                 plan_id=plan.id,
                 block_window_id=data["block_windows"][0]["id"],
                 section_id=data["railway_sections"][0]["id"],
@@ -174,17 +187,22 @@ def load_demo_data_into_db():
             db.add(assignment)
             db.commit()
 
-            # Attach 3 tasks (Engineering, S&T, Traction)
+            # Attach 3 tasks (Engineering, S&T, Traction) - only if not already attached
             sample_tasks = db.query(MaintenanceTask).limit(3).all()
             if sample_tasks:
-                assignment.tasks.extend(sample_tasks)
+                # Check if tasks are not already attached to avoid duplicate key errors
+                existing_task_ids = {t.id for t in assignment.tasks}
+                for task in sample_tasks:
+                    if task.id not in existing_task_ids:
+                        assignment.tasks.append(task)
                 db.commit()
-            print("[OK] Loaded sample Joint Coordinated Plan Assignment")
+            if verbose:
+                print("[OK] Loaded sample Joint Coordinated Plan Assignment")
 
             # Load Message
             msg = Message(
-                id=str(uuid.UUID(int=9201)),
-                sender_id=str(uuid.UUID(int=2)),
+                id="9201-0000-0000-0000-000000000001",
+                sender_id="0000-0000-0000-0000-000000000002",
                 department="S_AND_T",
                 plan_id=plan.id,
                 assignment_id=assignment.id,
@@ -196,8 +214,8 @@ def load_demo_data_into_db():
 
             # Load Notification
             notif = Notification(
-                id=str(uuid.UUID(int=9301)),
-                user_id=str(uuid.UUID(int=1)),
+                id="9301-0000-0000-0000-000000000001",
+                user_id="0000-0000-0000-0000-000000000001",
                 title="Joint Block Opportunity Generated",
                 body="COMPASS consolidated your Track Tamping request with S&T and TRD in Dadri-Boraki Down Main.",
                 notification_type="SHADOW_OPPORTUNITY",
@@ -216,7 +234,9 @@ def load_demo_data_into_db():
         print(f"  * Block Windows in DB: {db.query(BlockWindow).count()}")
         print(f"  * Block Plans in DB: {db.query(BlockPlan).count()}")
         print(f"  * Plan Assignments in DB: {db.query(PlanAssignment).count()}")
-        print("=== DATABASE LOAD COMPLETE ===")
+        print("=" * 70)
+        print("DATABASE LOAD COMPLETE")
+        print("=" * 70)
 
     except Exception as e:
         db.rollback()
@@ -226,5 +246,18 @@ def load_demo_data_into_db():
         db.close()
 
 
+def main():
+    parser = argparse.ArgumentParser(
+        description="Load synthetic demonstration data into the COMPASS database"
+    )
+    parser.add_argument(
+        "--verbose", "-v",
+        action="store_true",
+        help="Show detailed progress"
+    )
+    args = parser.parse_args()
+    load_demo_data_into_db(verbose=args.verbose)
+
+
 if __name__ == "__main__":
-    load_demo_data_into_db()
+    main()
